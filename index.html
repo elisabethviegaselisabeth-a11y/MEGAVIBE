@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MEGAVIBE</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #101020;
+    color: white;
+}
+header {
+    background: linear-gradient(90deg,#7600ff,#007bff);
+    padding: 22px;
+    text-align: center;
+    font-size: 28px;
+    font-weight: bold;
+}
+nav {
+    display: flex;
+    justify-content: space-around;
+    padding: 15px 5px;
+    background: #1c1c35;
+}
+nav button {
+    background: none;
+    border: none;
+    color: white;
+    font-size: 14px;
+}
+main {
+    padding: 18px;
+}
+.card {
+    background: #20203b;
+    padding: 18px;
+    border-radius: 12px;
+    margin-bottom: 15px;
+}
+input {
+    box-sizing: border-box;
+    width: 100%;
+    padding: 14px;
+    border-radius: 8px;
+    border: none;
+}
+.action {
+    background: #7600ff;
+    color: white;
+    padding: 12px;
+    border: none;
+    border-radius: 8px;
+    width: 100%;
+    margin-top: 10px;
+}
+</style>
+</head>
+
+<body>
+
+<header>MEGAVIBE</header>
+
+<nav>
+<button>Início</button>
+<button>Grupos</button>
+<button>Mensagens</button>
+<button>Perfil</button>
+</nav>
+
+<main>
+<div class="card">
+<h3>Bem-vindo à MEGAVIBE!</h3>
+<p>Conecta-te ao mundo, partilha a tua vibe!</p>
+</div>
+
+<div class="card">
+<h3>Nova publicação</h3>
+<input id="post" placeholder="O que estás a pensar?">
+<button class="action" onclick="publicar()">Publicar</button>
+</div>
+
+<div id="publicacoes"></div>
+</main>
+
+<script>
+function publicar() {
+    let texto = document.getElementById("post").value;
+    if(texto.trim() === "") return;
+
+    let post = document.createElement("div");
+    post.className = "card";
+    post.textContent = texto;
+
+    document.getElementById("publicacoes").prepend(post);
+    document.getElementById("post").value = "";
+}
+</script>
+
+</body>
+</html>
