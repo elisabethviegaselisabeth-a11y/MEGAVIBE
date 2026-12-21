@@ -1,0 +1,10 @@
+{
+  "name": "MEGAVIBE",
+  "short_name": "MEGAVIBE",
+  "description": "Conecta-te ao mundo, partilha a tua vibe!",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#101020",
+  "theme_color": "#7600ff",
+  "orientation": "portrait"
+}
