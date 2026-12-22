@@ -3,108 +3,449 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>MEGAVIBE</title>
+
+<title>MEGA - Social Network</title>
+
+<meta name="theme-color" content="#090909">
 <link rel="manifest" href="./manifest.json">
-<link rel="icon" href="./ícone.svg" type="image/svg+xml">
-<meta name="theme-color" content="#7600ff">
+<link rel="icon" href="./ícone.svg">
+
 <style>
+* {
+    box-sizing: border-box;
+}
+
 body {
     margin: 0;
-    font-family: Arial, sans-serif;
-    background: #101020;
+    background: #090909;
     color: white;
+    font-family: Arial, sans-serif;
 }
+
 header {
-    background: linear-gradient(90deg,#7600ff,#007bff);
     padding: 22px;
+    background: #111;
+    border-bottom: 1px solid #292929;
     text-align: center;
-    font-size: 28px;
+    font-size: 30px;
+    font-weight: bold;
+    color: #a855f7;
+    letter-spacing: 3px;
+}
+
+.container {
+    max-width: 450px;
+    margin: 35px auto;
+    padding: 20px;
+}
+
+.card {
+    background: #151515;
+    padding: 22px;
+    border-radius: 15px;
+    margin-bottom: 18px;
+    border: 1px solid #292929;
+}
+
+h2, h3 {
+    color: #c084fc;
+}
+
+input, textarea {
+    width: 100%;
+    padding: 14px;
+    margin: 8px 0;
+    border: 1px solid #333;
+    border-radius: 9px;
+    background: #202020;
+    color: white;
+    outline: none;
+}
+
+button {
+    cursor: pointer;
+}
+
+.action {
+    width: 100%;
+    padding: 14px;
+    margin-top: 10px;
+    border: none;
+    border-radius: 9px;
+    background: linear-gradient(90deg,#7600ff,#a855f7);
+    color: white;
     font-weight: bold;
 }
+
+.secondary {
+    background: #252525;
+}
+
+a {
+    color: #c084fc;
+    cursor: pointer;
+}
+
+.hidden {
+    display: none;
+}
+
 nav {
     display: flex;
     justify-content: space-around;
-    padding: 15px 5px;
-    background: #1c1c35;
+    background: #151515;
+    padding: 15px 4px;
+    position: sticky;
+    bottom: 0;
 }
+
 nav button {
-    background: none;
     border: none;
+    background: none;
     color: white;
-    font-size: 14px;
+    font-size: 12px;
 }
-main {
-    padding: 18px;
-}
-.card {
-    background: #20203b;
+
+.post {
+    background: #191919;
     padding: 18px;
     border-radius: 12px;
-    margin-bottom: 15px;
+    margin-bottom: 12px;
+    border-left: 3px solid #9333ea;
 }
-input {
-    box-sizing: border-box;
-    width: 100%;
-    padding: 14px;
-    border-radius: 8px;
-    border: none;
+
+small {
+    color: #aaa;
 }
-.action {
-    background: #7600ff;
-    color: white;
-    padding: 12px;
-    border: none;
-    border-radius: 8px;
-    width: 100%;
-    margin-top: 10px;
-}
+
 </style>
 </head>
-<script>
-if ("serviceWorker" in navigator) {
-  window.addEventListener("load", () => {
-    navigator.serviceWorker.register("./service-worker.js");
-  });
-}
-</script>
+
 <body>
 
-<header>MEGAVIBE</header>
+<header>MEGA</header>
 
-<nav>
-<button>Início</button>
-<button>Grupos</button>
-<button>Mensagens</button>
-<button>Perfil</button>
-</nav>
+<!-- AUTENTICAÇÃO -->
 
-<main>
+<section id="auth" class="container">
+
 <div class="card">
-<h3>Bem-vindo à MEGAVIBE!</h3>
-<p>Conecta-te ao mundo, partilha a tua vibe!</p>
+
+<h2 id="authTitle">Bem-vindo à MEGA</h2>
+
+<p>Conecta-te ao mundo.</p>
+
+<div id="registerFields" class="hidden">
+
+<input id="name" placeholder="Nome completo">
+
+<input id="username" placeholder="Nome de utilizador">
+
+</div>
+
+<input id="email" type="email"
+placeholder="E-mail">
+
+<input id="password" type="password"
+placeholder="Palavra-passe">
+
+<button class="action" id="mainButton">
+Entrar
+</button>
+
+<p id="toggleText">
+Ainda não tens conta?
+<a id="toggle">Criar conta</a>
+</p>
+
+<p>
+<a id="forgot">Esqueceste a palavra-passe?</a>
+</p>
+
+<p id="message"></p>
+
+</div>
+</section>
+
+
+<!-- APLICAÇÃO -->
+
+<section id="app" class="hidden">
+
+<div class="container">
+
+<div class="card">
+<h2>Olá, <span id="welcome"></span>!</h2>
+<p>Bem-vindo à tua comunidade MEGA.</p>
 </div>
 
 <div class="card">
+
 <h3>Nova publicação</h3>
-<input id="post" placeholder="O que estás a pensar?">
-<button class="action" onclick="publicar()">Publicar</button>
+
+<textarea id="postText"
+placeholder="O que estás a pensar?"></textarea>
+
+<button class="action" id="publish">
+Publicar
+</button>
+
 </div>
+
+<h3>Publicações</h3>
 
 <div id="publicacoes"></div>
-</main>
 
-<script>
-function publicar() {
-    let texto = document.getElementById("post").value;
-    if(texto.trim() === "") return;
+<div class="card">
 
-    let post = document.createElement("div");
-    post.className = "card";
-    post.textContent = texto;
+<h3>O meu perfil</h3>
 
-    document.getElementById("publicacoes").prepend(post);
-    document.getElementById("post").value = "";
+<p id="profileName"></p>
+<p id="profileEmail"></p>
+
+<button class="action secondary" id="logout">
+Terminar sessão
+</button>
+
+</div>
+
+</div>
+
+<nav>
+<button>⌂<br>Início</button>
+<button>⌕<br>Explorar</button>
+<button>✉<br>Mensagens</button>
+<button>♙<br>Perfil</button>
+</nav>
+
+</section>
+
+
+<script type="module">
+
+import { initializeApp }
+from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
+
+import {
+getAuth,
+createUserWithEmailAndPassword,
+signInWithEmailAndPassword,
+sendPasswordResetEmail,
+updateProfile,
+onAuthStateChanged,
+signOut
+} from "https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js";
+
+
+// CONFIGURAÇÃO FIREBASE
+
+const firebaseConfig = {
+apiKey: "AIzaSyDdwMgd4Y5kTmWsJ8xJJgwSqFhKibC4nP8",
+authDomain: "megavibe-70e37.firebaseapp.com",
+projectId: "megavibe-70e37",
+storageBucket: "megavibe-70e37.firebasestorage.app",
+messagingSenderId: "22730817456",
+appId: "1:22730817456:web:75d87678c0038023b76075",
+measurementId: "G-LTWTJKEE0F"
+};
+
+const appFirebase = initializeApp(firebaseConfig);
+const auth = getAuth(appFirebase);
+
+
+// ELEMENTOS
+
+const authScreen = document.getElementById("auth");
+const appScreen = document.getElementById("app");
+
+let isRegister = false;
+
+
+// ALTERNAR LOGIN E REGISTO
+
+document.getElementById("toggle").onclick = () => {
+
+isRegister = !isRegister;
+
+document.getElementById("registerFields")
+.classList.toggle("hidden", !isRegister);
+
+document.getElementById("authTitle").textContent =
+isRegister ? "Criar conta MEGA" : "Bem-vindo à MEGA";
+
+document.getElementById("mainButton").textContent =
+isRegister ? "Criar conta" : "Entrar";
+
+document.getElementById("toggleText").innerHTML =
+isRegister
+? 'Já tens conta? <a id="toggle">Entrar</a>'
+: 'Ainda não tens conta? <a id="toggle">Criar conta</a>';
+
+document.getElementById("toggle").onclick =
+() => document.querySelector("#toggleText a").click();
+
+};
+
+
+// REGISTO E LOGIN
+
+document.getElementById("mainButton").onclick =
+async () => {
+
+const email = document.getElementById("email").value.trim();
+const password = document.getElementById("password").value;
+const message = document.getElementById("message");
+
+try {
+
+if (isRegister) {
+
+const name = document.getElementById("name").value.trim();
+const username = document.getElementById("username").value.trim();
+
+if (!name || !username) {
+throw new Error("Preenche o nome e o nome de utilizador.");
 }
+
+const result = await createUserWithEmailAndPassword(
+auth, email, password
+);
+
+await updateProfile(result.user, {
+displayName: name
+});
+
+message.textContent = "Conta criada com sucesso!";
+
+} else {
+
+await signInWithEmailAndPassword(
+auth, email, password
+);
+
+}
+
+} catch (error) {
+
+message.textContent = traduzirErro(error.code, error.message);
+
+}
+
+};
+
+
+// RECUPERAÇÃO DE PALAVRA-PASSE
+
+document.getElementById("forgot").onclick =
+async () => {
+
+const email = document.getElementById("email").value.trim();
+
+if (!email) {
+alert("Introduz primeiro o teu e-mail.");
+return;
+}
+
+try {
+
+await sendPasswordResetEmail(auth, email);
+
+alert("Verifica o teu e-mail para recuperar a palavra-passe.");
+
+} catch (error) {
+
+alert(traduzirErro(error.code, error.message));
+
+}
+
+};
+
+
+// ESTADO DE AUTENTICAÇÃO
+
+onAuthStateChanged(auth, user => {
+
+if (user) {
+
+authScreen.classList.add("hidden");
+appScreen.classList.remove("hidden");
+
+document.getElementById("welcome").textContent =
+user.displayName || "Utilizador";
+
+document.getElementById("profileName").textContent =
+"Nome: " + (user.displayName || "Não definido");
+
+document.getElementById("profileEmail").textContent =
+"E-mail: " + user.email;
+
+} else {
+
+appScreen.classList.add("hidden");
+authScreen.classList.remove("hidden");
+
+}
+
+});
+
+
+// PUBLICAÇÕES
+
+document.getElementById("publish").onclick = () => {
+
+const input = document.getElementById("postText");
+const text = input.value.trim();
+
+if (!text) return;
+
+const post = document.createElement("div");
+
+post.className = "post";
+
+const author = document.createElement("strong");
+author.textContent = auth.currentUser.displayName || "Utilizador";
+
+const content = document.createElement("p");
+content.textContent = text;
+
+post.append(author, content);
+
+document.getElementById("publicacoes")
+.prepend(post);
+
+input.value = "";
+
+};
+
+
+// TERMINAR SESSÃO
+
+document.getElementById("logout").onclick = async () => {
+
+await signOut(auth);
+
+};
+
+
+// TRADUÇÃO DE ERROS
+
+function traduzirErro(code, fallback) {
+
+const errors = {
+"auth/invalid-email": "E-mail inválido.",
+"auth/user-not-found": "Conta não encontrada.",
+"auth/wrong-password": "Palavra-passe incorreta.",
+"auth/invalid-credential": "E-mail ou palavra-passe incorretos.",
+"auth/email-already-in-use": "Este e-mail já está registado.",
+"auth/weak-password": "A palavra-passe deve ter pelo menos 6 caracteres.",
+"auth/network-request-failed": "Verifica a tua ligação à internet.",
+"auth/too-many-requests": "Demasiadas tentativas. Tenta mais tarde."
+};
+
+return errors[code] || fallback;
+
+}
+
 </script>
 
 </body>
