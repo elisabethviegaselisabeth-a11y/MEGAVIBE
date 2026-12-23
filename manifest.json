@@ -1,10 +1,20 @@
 {
-  "name": "MEGAVIBE",
-  "short_name": "MEGAVIBE",
-  "description": "Conecta-te ao mundo, partilha a tua vibe!",
-  "start_url": "./index.html",
-  "display": "standalone",
-  "background_color": "#101020",
-  "theme_color": "#7600ff",
-  "orientation": "portrait"
+"id": "./",
+"name": "MEGAVIBE",
+"short_name": "MEGA",
+"description": "Conecta-te ao mundo, partilha a tua vibe!",
+"start_url": "./",
+"scope": "./",
+"display": "standalone",
+"background_color": "#101020",
+"theme_color": "#7600ff",
+"orientation": "portrait",
+"icons": [
+{
+"src": "./ícone.svg",
+"sizes": "any",
+"type": "image/svg+xml",
+"purpose": "any"
+}
+]
 }
