@@ -1,122 +1,8 @@
-<!DOCTYPE html>
-<html lang="pt">
+<!DOCTYPE html><html lang="pt">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>MEGA - Social Network</title>
-
-<meta name="theme-color" content="#090909">
-<link rel="manifest" href="./manifest.json">
-<link rel="icon" href="./ícone.svg">
-
-<style>
-* {
-    box-sizing: border-box;
-}
-
-body {
-    margin: 0;
-    background: #090909;
-    color: white;
-    font-family: Arial, sans-serif;
-}
-
-header {
-    padding: 22px;
-    background: #111;
-    border-bottom: 1px solid #292929;
-    text-align: center;
-    font-size: 30px;
-    font-weight: bold;
-    color: #a855f7;
-    letter-spacing: 3px;
-}
-
-.container {
-    max-width: 450px;
-    margin: 35px auto;
-    padding: 20px;
-}
-
-.card {
-    background: #151515;
-    padding: 22px;
-    border-radius: 15px;
-    margin-bottom: 18px;
-    border: 1px solid #292929;
-}
-
-h2, h3 {
-    color: #c084fc;
-}
-
-input, textarea {
-    width: 100%;
-    padding: 14px;
-    margin: 8px 0;
-    border: 1px solid #333;
-    border-radius: 9px;
-    background: #202020;
-    color: white;
-    outline: none;
-}
-
-button {
-    cursor: pointer;
-}
-
-.action {
-    width: 100%;
-    padding: 14px;
-    margin-top: 10px;
-    border: none;
-    border-radius: 9px;
-    background: linear-gradient(90deg,#7600ff,#a855f7);
-    color: white;
-    font-weight: bold;
-}
-
-.secondary {
-    background: #252525;
-}
-
-a {
-    color: #c084fc;
-    cursor: pointer;
-}
-
-.hidden {
-    display: none;
-}
-
-nav {
-    display: flex;
-    justify-content: space-around;
-    background: #151515;
-    padding: 15px 4px;
-    position: sticky;
-    bottom: 0;
-}
-
-nav button {
-    border: none;
-    background: none;
-    color: white;
-    font-size: 12px;
-}
-
-.post {
-    background: #191919;
-    padding: 18px;
-    border-radius: 12px;
-    margin-bottom: 12px;
-    border-left: 3px solid #9333ea;
-}
-
-small {
-    color: #aaa;
-}
+<meta name="viewport" content="width=device-width, initial-scale=1.0"><title>MEGAVIBE</title><meta name="description" content="Conecta-te ao mundo, partilha a tua vibe!"><meta name="theme-color" content="#7600ff"><link rel="manifest" href="./manifest.json">
+<link rel="icon" href="./ícone.svg" type="image/svg+xml">
 
 </style>
 </head>
@@ -446,7 +332,13 @@ return errors[code] || fallback;
 
 }
 
-</script>
-
-</body>
+</script><script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./service-worker.js")
+      .then(() => console.log("MEGAVIBE pronta para funcionamento offline!"))
+      .catch(error => console.error("Erro no Service Worker:", error));
+  });
+}
+</script></body>
 </html>
