@@ -156,34 +156,33 @@ const authScreen = document.getElementById("auth");
 const appScreen = document.getElementById("app");
 
 let isRegister = false;
-
-
 // ALTERNAR LOGIN E REGISTO
 
-document.getElementById("toggle").onclick = () => {
+const toggle = document.getElementById("toggle");
 
-isRegister = !isRegister;
+function atualizarAutenticacao() {
 
-document.getElementById("registerFields")
-.classList.toggle("hidden", !isRegister);
+    document.getElementById("registerFields")
+        .classList.toggle("hidden", !isRegister);
 
-document.getElementById("authTitle").textContent =
-isRegister ? "Criar conta MEGA" : "Bem-vindo à MEGA";
+    document.getElementById("authTitle").textContent =
+        isRegister ? "Criar conta MEGA" : "Bem-vindo à MEGA";
 
-document.getElementById("mainButton").textContent =
-isRegister ? "Criar conta" : "Entrar";
+    document.getElementById("mainButton").textContent =
+        isRegister ? "Criar conta" : "Entrar";
 
-document.getElementById("toggleText").innerHTML =
-isRegister
-? 'Já tens conta? <a id="toggle">Entrar</a>'
-: 'Ainda não tens conta? <a id="toggle">Criar conta</a>';
+    document.getElementById("toggleText").innerHTML =
+        isRegister
+        ? 'Já tens conta? <a id="toggle">Entrar</a>'
+        : 'Ainda não tens conta? <a id="toggle">Criar conta</a>';
 
-document.getElementById("toggle").onclick =
-() => document.querySelector("#toggleText a").click();
+    document.getElementById("toggle").onclick = () => {
+        isRegister = !isRegister;
+        atualizarAutenticacao();
+    };
+}
 
-};
-
-
+atualizarAutenticacao();
 // REGISTO E LOGIN
 
 document.getElementById("mainButton").onclick =
