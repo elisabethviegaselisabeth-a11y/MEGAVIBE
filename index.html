@@ -132,7 +132,17 @@ updateProfile,
 onAuthStateChanged,
 signOut
 } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js";
-
+import {
+  getFirestore,
+  collection,
+  doc,
+  setDoc,
+  addDoc,
+  onSnapshot,
+  query,
+  orderBy,
+  serverTimestamp
+} from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
 
 // CONFIGURAÇÃO FIREBASE
 
@@ -148,7 +158,7 @@ measurementId: "G-LTWTJKEE0F"
 
 const appFirebase = initializeApp(firebaseConfig);
 const auth = getAuth(appFirebase);
-
+const db = getFirestore(appFirebase);
 
 // ELEMENTOS
 
@@ -210,7 +220,16 @@ auth, email, password
 await updateProfile(result.user, {
 displayName: name
 });
-
+await setDoc(doc(db, "usuários", result.user.uid), {
+  uid: result.user.uid,
+  nome: name,
+  username: username,
+  email: email,
+  fotoPerfil: "",
+  seguidores: 0,
+  seguindo: 0,
+  criadoEm: serverTimestamp()
+});
 message.textContent = "Conta criada com sucesso!";
 
 } else {
@@ -286,32 +305,78 @@ authScreen.classList.remove("hidden");
 
 
 // PUBLICAÇÕES
+// PUBLICAÇÕES FIRESTORE
 
-document.getElementById("publish").onclick = () => {
+const publicacoesDiv = document.getElementById("publicacoes");
 
-const input = document.getElementById("postText");
-const text = input.value.trim();
+document.getElementById("publish").onclick = async () => {
 
-if (!text) return;
+  const input = document.getElementById("postText");
+  const texto = input.value.trim();
 
-const post = document.createElement("div");
+  if (!texto) {
+    alert("Escreve alguma coisa antes de publicar.");
+    return;
+  }
 
-post.className = "post";
+  const user = auth.currentUser;
 
-const author = document.createElement("strong");
-author.textContent = auth.currentUser.displayName || "Utilizador";
+  if (!user) return;
 
-const content = document.createElement("p");
-content.textContent = text;
+  try {
 
-post.append(author, content);
+    await addDoc(collection(db, "publicacoes"), {
+      texto: texto,
+      autor: user.displayName || "Utilizador",
+      autorUid: user.uid,
+      criadoEm: serverTimestamp(),
+      visualizacoes: 0
+    });
 
-document.getElementById("publicacoes")
-.prepend(post);
+    input.value = "";
 
-input.value = "";
+  } catch (error) {
+    console.error(error);
+    alert("Não foi possível publicar. Verifica a ligação e as regras do Firestore.");
+  }
 
 };
+
+
+// MOSTRAR PUBLICAÇÕES EM TEMPO REAL
+
+const publicacoesQuery = query(
+  collection(db, "publicacoes"),
+  orderBy("criadoEm", "desc")
+);
+
+onSnapshot(publicacoesQuery, (snapshot) => {
+
+  publicacoesDiv.innerHTML = "";
+
+  snapshot.forEach((documento) => {
+
+    const dados = documento.data();
+
+    const post = document.createElement("div");
+    post.className = "post";
+
+    const autor = document.createElement("strong");
+    autor.textContent = dados.autor || "Utilizador";
+
+    const texto = document.createElement("p");
+    texto.textContent = dados.texto || dados.Texto || "";
+
+    post.append(autor, texto);
+
+    publicacoesDiv.appendChild(post);
+
+  });
+
+}, (error) => {
+  console.error("Erro ao carregar publicações:", error);
+});
+
 
 
 // TERMINAR SESSÃO
