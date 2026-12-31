@@ -220,7 +220,7 @@ auth, email, password
 await updateProfile(result.user, {
 displayName: name
 });
-await setDoc(doc(db, "usuários", result.user.uid), {
+await setDoc(doc(db, "usuarios", result.user.uid), {
   uid: result.user.uid,
   nome: name,
   username: username,
